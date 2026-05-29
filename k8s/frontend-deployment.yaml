@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smart-parking-ui
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: smart-parking-ui
+
+  template:
+    metadata:
+      labels:
+        app: smart-parking-ui
+
+    spec:
+      containers:
+        - name: smart-parking-ui
+
+          image: smart-parking-ui:v1
+
+          imagePullPolicy: Never
+
+          ports:
+            - containerPort: 3000
+
+          #env:
+          #  - name: NEXT_PUBLIC_API_URL
+           #   value: "http://127.0.0.1:60283"
